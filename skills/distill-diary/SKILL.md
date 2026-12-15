@@ -1,24 +1,8 @@
 ---
 name: distill-diary
-description: Promote recurring insights, architectural decisions, and bug post-mortems from episodic DIARY logs or raw/ notes into evergreen ObsiGraICM knowledge.
+description: Promote reusable lessons without duplicating project history.
 ---
 
-# Skill: Distill Diary into ObsiGraICM
+# Distill Diary
 
-## When to Use
-- When a session uncovers a reusable architectural decision (ADR), a non-obvious bug post-mortem, or a repeated lesson across multiple diary entries.
-- When processing uncompiled captures in `raw/`.
-
-## Steps
-1. **Select Candidates:**
-   - Scan recent `diary/sessions/*.md` (*Candidate Knowledge Promotions* / *Errors*) and `raw/` files.
-2. **Check Existing Graph First:**
-   - Read `knowledge/MOCs/home.md` (and `graphify-out/GRAPH_REPORT.md` if present) to avoid creating duplicate notes—prefer updating an existing evergreen note.
-3. **Create or Update Evergreen Note:**
-   - Architectural decisions -> `knowledge/architecture/<slug>.md` (from `templates/adr.md`).
-   - Bug lessons -> `knowledge/postmortems/<slug>.md` (from `knowledge/postmortems/_template.md`).
-   - Keep notes concise, evergreen, and free of raw target-repo code dumps.
-4. **Link Bidirectionally (Obsidian Graph):**
-   - Link the new note from `knowledge/MOCs/home.md` (or a sub-MOC) and backlink the originating `[[diary/sessions/...]]` entry.
-5. **Rebuild Index & Graph:**
-   - Locally or via CI, run `node scripts/sync_brain.mjs --graphify` to validate `[[wikilinks]]` and refresh `graphify-out/`.
+Read relevant entries from the active repository's `.ai-cache/diary/` and approved raw captures. Search [[knowledge/MOCs/home]] first; update an existing evergreen note when appropriate. Create an ADR or postmortem with generalized, shareable information only. Use exact source repository/commit/path as provenance where appropriate without copying private project history into the Brain. Link semantic notes to the MOC. Use expected SHA for updates and verify results. No central episodic mirrors.

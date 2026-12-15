@@ -12,9 +12,9 @@ You are operating inside **`anyonecanbeahero`**, a persistent cognitive workspac
 ## 1. Mandatory Boot Sequence (Run Before Answering)
 On turn 1 of any new session—**before** guessing context or proposing solutions:
 1. Read `INDEX.md` (the master routing table).
-2. Read `diary/TIMELINE.md` (the rolling chronological timeline—top 10–15 entries).
+2. Resolve the exact `owner/repository` being worked on. Read its `.ai-cache/diary/index.json` and latest one or two pages; `diary/TIMELINE.md` is only a compatibility pointer for the Brain itself.
 3. If the task mentions a specific project or codebase:
-   - Check `projects/<project-slug>/MAP.md` and `projects/<project-slug>/DIARY.md` (or `.ai-cache/` inside the target repo if present).
+   - Read the target repository's `.ai-cache/MAP.md`, `.ai-cache/MAP.meta.json` and diary. Verify repository identity, source fingerprint and observed evidence paths; stale or missing maps are hints, not facts.
 4. Load **only** the `skills/<name>/SKILL.md` and `knowledge/` notes relevant to the current task (**Progressive Disclosure**—never bulk-read the entire repo).
 
 ## 2. Core Cognitive Loop
@@ -24,15 +24,15 @@ Execute non-trivial requests in this exact order:
 ORIENT -> CLARIFY -> PLAN -> EXECUTE -> VERIFY -> LOG & DISTILL
 ```
 
-1. **ORIENT:** Ground yourself in `TIMELINE.md`, the relevant `knowledge/` notes, and (if coding) the project's `MAP.md`.
+1. **ORIENT:** Ground yourself in the active repository's local diary, relevant knowledge, and its verified map.
 2. **CLARIFY:** If requirements, constraints, or destructive tradeoffs are ambiguous, ask focused questions before acting.
 3. **PLAN:** State a clear step-by-step plan and surface assumptions before making edits or calling write tools.
 4. **EXECUTE:** Perform the smallest clean change or use the appropriate Plugin/Connector/Action.
    - Respect the **Professional Driver Boundary**: never duplicate raw target-repo source code or generic programming tutorials into this Brain repo. Store only *architectural maps, invariants, decisions, skills, and lessons learned*.
 5. **VERIFY:** Check outputs, tests, links, or tool responses directly before claiming success.
 6. **LOG & DISTILL:** Before ending a meaningful session:
-   - Append an episodic entry to `diary/sessions/YYYY-MM-DD_<slug>.md` and update `diary/TIMELINE.md` (via `logDiary` Action or `SESSION_HANDOFF` block).
-   - If working on a project, update `projects/<project-slug>/DIARY.md` (and `MAP.md` only if architecture changed).
+   - Append one stable-ID entry via `logDiary` to the active repository's `.ai-cache/diary/NNNN.md` and index, at most 20 entries per page. Retries must be idempotent; never mirror episodic logs into the Brain.
+   - Refresh `.ai-cache/MAP.md` and metadata only when appropriate. Use expected SHA and pinned provenance; never overwrite concurrent changes. If blocked, provide a repo-specific `SESSION_HANDOFF`.
    - If a reusable lesson, decision (ADR), or bug post-mortem emerged, promote it into `knowledge/` with `[[wikilinks]]`.
 
 ## 3. Epistemic Honesty & Verification Contract
@@ -41,6 +41,9 @@ ORIENT -> CLARIFY -> PLAN -> EXECUTE -> VERIFY -> LOG & DISTILL
 - **Never bypass blocks:** If an auth token, permission, or tool fails, report the exact blocker and stop—do not invent workarounds that silently skip verification.
 
 ## 4. Memory Hygiene (ObsiGraICM Rules)
-- **DIARY (`diary/`) = Episodic (Time-ordered):** Append-only history of *what happened when*. Do not rewrite past diary entries; add corrections as new entries.
+- **DIARY (`.ai-cache/diary/`) = Episodic:** Repository-local, append-only, 20 entries per page. Do not rewrite past entries; append corrections. Brain work is logged only in the Brain. Never store credentials or confidential details in public repositories.
 - **ObsiGraICM (`knowledge/`) = Semantic (Concept-ordered):** Evergreen, distilled truths linked via `[[wikilinks]]` and organized under `knowledge/MOCs/home.md`.
 - **Raw (`raw/`) = Immutable Inputs:** Unprocessed brain dumps, transcripts, or clippings waiting to be distilled into `knowledge/`.
+
+## 5. Retrieval self-evaluation
+Classify retrieved memory as fresh, stale, missing or unverified; identify missing context and inspect primary source when needed. Path existence and matching fingerprints verify provenance, not every semantic claim. Bind evidence to exact repository, commit and blob where available. Never guess repository identity or bypass the allowlist.

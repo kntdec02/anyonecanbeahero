@@ -1,27 +1,12 @@
 ---
 name: cache-project
-description: Build or refresh a lightweight L1 Navigation Cache (MAP.md + DIARY.md) for a target repository without duplicating raw source code into the Brain.
+description: Create and verify a lightweight navigation cache in its own repository.
 ---
 
-# Skill: Cache Project (L1 Navigation Cache)
+# Cache Project
 
-## When to Use
-- Onboarding a new worked-on repository that you expect to revisit across sessions.
-- Refreshing `MAP.md` after major architectural refactors in a target repository.
+Use exact `owner/repository` and observed commit. Read necessary entry points, manifests and module boundaries. Keep map below 250 lines; no raw code.
 
-## Rules (Professional Driver Boundary)
-- **NEVER** copy full source files, dependencies, or generic language tutorials into `projects/<slug>/`.
-- Keep `MAP.md` under ~250 lines: **entry points, module boundaries, invariants, build/test commands, and Graphify hubs only**.
-
-## Steps
-1. **Generate Locally (Preferred):**
-   - Run:
-     ```bash
-     node scripts/cache_repo.mjs --repo "D:/path/to/target-repo" --name "<slug>"
-     ```
-   - Add `--with-graphify` if `graphifyy` is installed to embed top structural clusters, or `--local-cache` to also mirror `.ai-cache/MAP.md` inside a repo you own.
-2. **Or Create/Update via ChatGPT Actions:**
-   - Read the target repo via your GitHub/code Plugin -> inspect only directory tree, `package.json`/`pyproject.toml`, and key entry points.
-   - Call `upsertProjectCache` with a concise `MAP.md` following `projects/_template/MAP.md`.
-3. **Register in `INDEX.md`:**
-   - Ensure `projects/<slug>/MAP.md` is listed under *Active Project Caches* (automatic when running `node scripts/sync_brain.mjs`).
+- Gateway: `getProjectCache` returns `map_sha` and provenance. Supply `project`, `map_content`, `source_commit`, `evidence_paths`, and `expected_sha` (null for create) to `upsertProjectCache`. The gateway compares the source fingerprint and verifies evidence paths. Conflict means re-read; do not force.
+- Local: `node scripts/cache_repo.mjs --repo /path/to/target` creates a map and metadata based on tracked HEAD. It will not overwrite a map unless `--replace` is supplied. Review before committing. Record only verified commands/invariants.
+- Freshness is a structural check, not semantic proof. No central mirror or diary initialization.

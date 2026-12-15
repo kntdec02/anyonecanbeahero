@@ -1,37 +1,23 @@
-# Brain Gateway (ChatGPT Actions Backend)
+# Brain Gateway v2
 
-A tiny, zero-dependency, stateless HTTPS bridge between **ChatGPT Custom GPT Actions** and your private GitHub Brain repo (`kntdec02/anyonecanbeahero`). GitHub *is* the database.
+Stateless, zero-dependency GitHub-backed memory API; Node 22+, Cloudflare Workers or Vercel. The Brain is public; keep confidential data out of it.
 
-## Endpoints
-- `GET /health` — Public health check
-- `GET /boot` — Returns `BOOT.md`, `INDEX.md`, and recent `diary/TIMELINE.md` in one call
-- `GET /tree?prefix=` — Lists files in the repo
-- `GET /note?path=` — Reads any plain UTF-8 file
-- `POST /diary` — Creates `diary/sessions/<date>_<slug>.md` + updates `diary/TIMELINE.md` (+ `projects/<project>/DIARY.md` if cached)
-- `POST /knowledge` — Upserts files under `knowledge/`, `raw/`, or `skills/`
-- `GET /cache?project=` — Reads `projects/<project>/MAP.md` + `DIARY.md`
-- `POST /cache` — Creates/updates `projects/<project>/MAP.md`
+## Configuration
+- `GATEWAY_API_KEY`: random bearer secret.
+- `GITHUB_TOKEN`: fine-grained token with Contents read/write for the Brain and only explicitly authorized targets.
+- `GITHUB_OWNER`, `GITHUB_REPO`, `GITHUB_BRANCH`: optional Brain override (defaults to kntdec02/anyonecanbeahero/main).
+- `BRAIN_ALLOWED_REPOS`: comma-separated exact owner/repo list. Deny all others; external projects use default branch.
 
-## Deploy Option 1: Cloudflare Workers (Free Tier)
-```bash
-cd gateway
-npx wrangler login
-npx wrangler secret put GITHUB_TOKEN      # Fine-grained PAT scoped to kntdec02/anyonecanbeahero (Contents: R/W)
-npx wrangler secret put GATEWAY_API_KEY   # Random secret you paste into ChatGPT Actions Bearer Auth
-npx wrangler deploy
-```
+## Routes
+- `GET /boot?project=owner/repo`: Brain OS and active repo diary, no other project history.
+- `GET /tree`, `GET /note`: Brain by default; external `project` accesses only `.ai-cache/`.
+- `POST /diary`: explicit project, stable date/slug, title/outcome/goal/what_happened; optional decisions, errors, open_loops, context_loaded, promotions. Atomic append/index; changed duplicate ID returns 409.
+- `GET /cache?project=owner/repo`: map, map SHA, provenance, local diary, freshness and missing context.
+- `POST /cache`: project, map_content, source_commit, evidence_paths, expected_sha (null on create).
+- `POST /knowledge`: Brain-only path, content, expected_sha; raw captures immutable.
+- `GET /health`: public health only.
 
-## Deploy Option 2: Vercel (Free Tier)
-```bash
-cd gateway
-npx vercel
-# Add env vars in Vercel Dashboard:
-#   GITHUB_TOKEN, GATEWAY_API_KEY, GITHUB_OWNER=kntdec02, GITHUB_REPO=anyonecanbeahero, GITHUB_BRANCH=main
-npx vercel --prod
-```
+Writes use non-forced Git ref updates. Conflicts surface (diary append retries up to three attempts). A stale map is not verified context. Keep tokens out of repository files and logs.
 
-## Local Test
-```bash
-cd gateway
-npm test
-```
+## Deployment
+Run `npm test`. On Cloudflare configure the secrets and allowlist and run `npx wrangler deploy`. On Vercel configure equivalent environment variables and deploy `gateway/`. Import v2 OpenAPI schema and replace the placeholder server URL. v1 clients must update payloads; no fallback to global diaries.

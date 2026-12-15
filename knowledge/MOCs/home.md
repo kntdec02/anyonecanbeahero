@@ -23,8 +23,8 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 - [[skills/cache-project/SKILL|Cache Project]]
 
 ## Episodic Memory
-- [[diary/TIMELINE|Master Timeline]]
-- [[diary/sessions/2026-12-15_brain-genesis|2026-12-15 Brain Genesis]]
+- [[diary/TIMELINE|Brain-only diary pointer]]
+- [[.ai-cache/diary/0001|Brain Genesis and upgrade]]
 
 ## Project Caches (L1)
 - [[projects/_template/MAP|Project Cache Template]]

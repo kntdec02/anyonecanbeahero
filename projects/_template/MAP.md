@@ -3,7 +3,7 @@ id: project-template-map
 type: project-cache
 project: _template
 repo_url: https://github.com/OWNER/REPO
-local_path: ""
+source_commit: ""
 updated: 2026-12-15
 tags: [project-cache, l1-map]
 ---
@@ -29,5 +29,5 @@ tags: [project-cache, l1-map]
 - If `graphify` was run on the target repo, paste the top community hubs / bridge nodes here (or link `.ai-cache/GRAPH_REPORT.md`).
 
 ## 5. Related Brain Notes
-- [[projects/_template/DIARY|Project Diary]]
+- Local diary: `.ai-cache/diary/index.json`
 - [[knowledge/MOCs/home|Home MOC]]

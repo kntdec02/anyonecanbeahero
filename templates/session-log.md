@@ -1,32 +1,23 @@
----
-id: "{{date}}_{{slug}}"
-date: "{{date}}"
-project: "{{project}}"
-outcome: "{{outcome}}"
-decisions: "{{decisions}}"
-open_loops: "{{open_loops}}"
-tags: [diary]
----
+# SESSION_HANDOFF
 
-# Session: {{title}}
+Repository: owner/repository
+Date: YYYY-MM-DD
+Slug: stable-lowercase-id
+Title:
+Outcome:
 
 ## Goal
-What was the session trying to achieve?
 
-## Context Loaded
-- Which `INDEX`, `TIMELINE`, `skills/`, or `projects/` files were read?
+## Context Loaded (observed repo/commit/path)
 
 ## What Happened
-- Concrete steps taken and observed results.
 
 ## Decisions & Rationale
-- What was decided and why?
 
-## Errors / Anti-Patterns
-- Dead ends, surprises, or mistakes to avoid next time.
+## Errors / Blockers
 
-## Open Loops / Next Steps
-- [ ] Next concrete action for the following session.
+## Open Loops
 
-## Candidate Knowledge Promotions
-- `[[knowledge/...]]` (if any pattern/ADR/postmortem should be distilled)
+## Candidate Knowledge Promotions (shareable only)
+
+Append to the active repository's diary through `logDiary`; keep the same date/slug on retry. No mirror.
