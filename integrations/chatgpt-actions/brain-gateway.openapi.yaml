@@ -1,0 +1,192 @@
+openapi: 3.1.0
+info:
+  title: anyonecanbeahero Brain Gateway
+  description: >
+    Stateless Actions API giving ChatGPT Plus direct read/write access to the
+    anyonecanbeahero Cognitive OS, DIARY episodic timeline, ObsiGraICM knowledge vault,
+    and L1 project navigation caches.
+  version: 1.0.0
+servers:
+  - url: https://REPLACE_WITH_YOUR_GATEWAY_DOMAIN
+paths:
+  /boot:
+    get:
+      operationId: bootBrain
+      summary: Boot the AI brain (read BOOT.md, INDEX.md, and recent diary/TIMELINE.md)
+      responses:
+        '200':
+          description: Boot payload loaded successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  boot:
+                    type: string
+                  index:
+                    type: string
+                  timeline_recent:
+                    type: string
+
+  /tree:
+    get:
+      operationId: listBrainTree
+      summary: List file paths inside the Brain repository
+      parameters:
+        - name: prefix
+          in: query
+          required: false
+          description: Optional folder prefix such as knowledge/ or diary/
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Repository path list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  files:
+                    type: array
+                    items:
+                      type: string
+
+  /note:
+    get:
+      operationId: readNote
+      summary: Read any Markdown or configuration file in the Brain repository
+      parameters:
+        - name: path
+          in: query
+          required: true
+          description: Repo-relative file path (e.g., skills/research-plan/SKILL.md)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Decoded UTF-8 file contents
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  path:
+                    type: string
+                  sha:
+                    type: string
+                  content:
+                    type: string
+
+  /diary:
+    post:
+      operationId: logDiary
+      summary: Record a session log in diary/sessions/ and update diary/TIMELINE.md
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [slug, title, project, outcome, goal, what_happened]
+              properties:
+                date:
+                  type: string
+                  description: YYYY-MM-DD (defaults to today UTC if omitted)
+                slug:
+                  type: string
+                  description: Short kebab-case identifier
+                title:
+                  type: string
+                project:
+                  type: string
+                  description: Project slug (matches projects/<slug>/ if cached)
+                outcome:
+                  type: string
+                  description: Done, In Progress, or Blocked
+                decisions:
+                  type: string
+                open_loops:
+                  type: string
+                goal:
+                  type: string
+                context_loaded:
+                  type: array
+                  items:
+                    type: string
+                what_happened:
+                  type: string
+                errors:
+                  type: string
+                promotions:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Diary session committed and timeline updated
+
+  /knowledge:
+    post:
+      operationId: upsertKnowledge
+      summary: Create or update an evergreen ObsiGraICM note, raw capture, or skill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path, content]
+              properties:
+                path:
+                  type: string
+                  description: Must begin with knowledge/, raw/, or skills/
+                content:
+                  type: string
+                commit_message:
+                  type: string
+      responses:
+        '200':
+          description: Knowledge file committed
+
+  /cache:
+    get:
+      operationId: getProjectCache
+      summary: Read a worked-on repository's L1 Navigation Cache (MAP.md + DIARY.md)
+      parameters:
+        - name: project
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Project cache loaded
+        '404':
+          description: Project not yet cached
+    post:
+      operationId: upsertProjectCache
+      summary: Create or update a project's lightweight L1 MAP.md (no raw source code)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [project, map_content]
+              properties:
+                project:
+                  type: string
+                map_content:
+                  type: string
+      responses:
+        '200':
+          description: Project L1 cache updated
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - BearerAuth: []

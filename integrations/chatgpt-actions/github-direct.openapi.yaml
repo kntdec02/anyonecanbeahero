@@ -1,0 +1,82 @@
+openapi: 3.1.0
+info:
+  title: anyonecanbeahero Direct GitHub REST API (Zero-Server Fallback)
+  description: >
+    Zero-hosting OpenAPI schema for ChatGPT Custom GPT Actions talking directly
+    to api.github.com. Use a Fine-grained GitHub PAT scoped ONLY to
+    kntdec02/anyonecanbeahero (Contents: Read and write) via Bearer Auth.
+    Note: PUT /contents/{path} requires Base64-encoded content and the current
+    file sha when updating an existing file.
+  version: 1.0.0
+servers:
+  - url: https://api.github.com
+paths:
+  /repos/kntdec02/anyonecanbeahero/git/trees/main:
+    get:
+      operationId: listBrainFiles
+      summary: List all files in the Brain repo (pass recursive=1)
+      parameters:
+        - name: recursive
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+      responses:
+        '200':
+          description: Git tree listing
+
+  /repos/kntdec02/anyonecanbeahero/contents/{path}:
+    get:
+      operationId: readBrainFile
+      summary: Read a file from the Brain repo (returns Base64 content + sha)
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: File metadata and Base64 content
+    put:
+      operationId: writeBrainFile
+      summary: Create or update a file in the Brain repo (Base64 content + sha if updating)
+      parameters:
+        - name: path
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, content]
+              properties:
+                message:
+                  type: string
+                content:
+                  type: string
+                  description: Base64-encoded UTF-8 file content
+                sha:
+                  type: string
+                  description: Required when updating an existing file
+                branch:
+                  type: string
+                  default: main
+      responses:
+        '200':
+          description: File updated
+        '201':
+          description: File created
+
+components:
+  securitySchemes:
+    GitHubBearer:
+      type: http
+      scheme: bearer
+security:
+  - GitHubBearer: []

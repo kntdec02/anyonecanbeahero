@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+.wrangler/
+.vercel/
+dist/
+.DS_Store
+Thumbs.db
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache

@@ -1,0 +1,37 @@
+name: Sync & Validate Brain
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.md'
+      - 'scripts/sync_brain.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-brain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Brain
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync Timeline, Project Index, and Validate Wikilinks
+        run: node scripts/sync_brain.mjs
+
+      - name: Auto-commit index updates (if changed)
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "anyonecanbeahero-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add diary/TIMELINE.md INDEX.md
+            git commit -m "chore(brain): sync TIMELINE.md and INDEX.md"
+            git push
+          fi

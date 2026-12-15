@@ -1,0 +1,12 @@
+name = "anyonecanbeahero-brain-gateway"
+main = "src/worker.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_OWNER = "kntdec02"
+GITHUB_REPO = "anyonecanbeahero"
+GITHUB_BRANCH = "main"
+
+# Set secrets via Wrangler CLI before deploying:
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put GATEWAY_API_KEY
