@@ -12,6 +12,8 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 ## Architecture & Mental Models
 - [[knowledge/architecture/two-tier-memory-model|Two-Tier Memory Model (L1 Cache vs L2 Brain)]]
 
+- [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
+
 ## Post-Mortems & Lessons Learned
 - [[knowledge/postmortems/_template|Post-Mortem Template]]
 

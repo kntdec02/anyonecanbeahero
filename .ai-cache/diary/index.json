@@ -8,6 +8,10 @@
     "2026-12-16_brain-architecture-upgrade": {
       "page": 1,
       "digest": null
+    },
+    "2026-12-17_brain-verification-audit": {
+      "page": 1,
+      "digest": "f8781729eefeca7033c1107d34c328cf486818abee508541dbeea9be8c3bb684"
     }
   }
 }
