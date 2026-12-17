@@ -4,7 +4,7 @@ info:
   version: 2.0.0
   description: Repository-local diary, source-verified navigation caches and Brain-only semantic notes.
 servers:
-  - url: https://REPLACE_WITH_YOUR_GATEWAY_DOMAIN
+  - url: https://anyonecanbeahero-brain-gateway.kntdec02.workers.dev
 security:
   - BearerAuth: []
 paths:
