@@ -57,6 +57,10 @@ test('MCP Worker: OAuth discovery, PKCE, consent, tool dispatch, REST isolation'
   await check(await call('/authorize?'+invalid),403);
   const getForm = async () => {
     const page = await check(await call('/authorize?'+authorize),200);
+    // Native HTML POSTs with no-referrer send Origin: null (Fetch Standard).
+    // The consent document must preserve its own origin without exposing its query.
+    assert.equal(page.headers.get('referrer-policy'),'strict-origin');
+    assert.match(page.headers.get('content-security-policy'), /form-action 'self'/);
     const handle = (await page.text()).match(/name="handle" value="([^"]+)"/)?.[1];
     const cookie = page.headers.get('set-cookie')?.split(';')[0];
     assert.ok(handle && cookie,'Missing consent handle or CSRF cookie');
@@ -66,6 +70,16 @@ test('MCP Worker: OAuth discovery, PKCE, consent, tool dispatch, REST isolation'
     {origin:ORIGIN,...(withCookie?{cookie:f.cookie}:{})});
   await check(await approve(await getForm(),'wrong'),401);
   await check(await approve(await getForm(),KEY,false),400);
+  // Correct key and consent cookie must NOT authorize cross-origin or opaque origins.
+  const originForm = await getForm();
+  const submit = origin => post('/authorize',{handle:originForm.handle,decision:'approve',owner_key:KEY},
+    {cookie:originForm.cookie,...(origin === undefined ? {} : {origin})});
+  for (const origin of ['https://chatgpt.com','https://example.org','null',undefined]) {
+    const rejected = await check(await submit(origin),403);
+    assert.equal(await rejected.text(),'Forbidden origin');
+  }
+  const accepted = await check(await submit(ORIGIN),302);
+  assert.equal(accepted.headers.get('referrer-policy'),'no-referrer');
   const noPkce = new URLSearchParams(authorize);noPkce.delete('code_challenge');noPkce.delete('code_challenge_method');
   await check(await call('/authorize?'+noPkce),400);
   const f = await getForm();

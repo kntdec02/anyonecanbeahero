@@ -67,6 +67,9 @@ export async function authorize(request, env) {
       const consent = await oauth.beginConsent(authRequest);
       const headers = safeHeaders(consent.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
+      // A native form POST under no-referrer serializes its Origin as null.
+      // Send only the origin, never the OAuth query; retain exact-origin CSRF checks.
+      headers.set('Referrer-Policy', 'strict-origin');
       return new Response(consentHtml(details, consent.handle), {headers});
     }
     if (request.method !== 'POST') return fail('Method not allowed', 405);

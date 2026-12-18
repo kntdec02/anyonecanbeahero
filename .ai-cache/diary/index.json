@@ -16,6 +16,10 @@
     "2026-12-18_chatgpt-mcp-integration": {
       "page": 1,
       "digest": "f915952067643d0406f87e708fbaf19c9fd37d408fe3fab48b6da178d08ab6d8"
+    },
+    "2026-12-18_mcp-consent-origin-fix": {
+      "page": 1,
+      "digest": "e1aedb38789715541929c16d7a114de6078f8b74bf6ac099a2fcb02e5b5c449d"
     }
   }
 }

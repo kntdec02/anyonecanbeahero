@@ -17,3 +17,7 @@ Worker runtime tests use simulated GitHub and temporary KV, not production. Live
 
 ## Operations
 See [gateway deployment instructions](../../gateway/README.md). Test local OAuth and existing REST contracts before deploying, then check unauthorized MCP access and connect from ChatGPT. See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/two-tier-memory-model]].
+
+## Consent form origin invariant
+
+Native HTML form POSTs with a no-referrer policy can carry an opaque (null) Origin even on the same host. Apply strict-origin only to the consent document so the browser sends its actual HTTPS origin without disclosing the OAuth query string. Keep exact same-origin verification, cookie-bound single-use consent, PKCE, and callback checks; reject opaque and missing origins. Redirects and error responses retain no-referrer. See the [Fetch Standard](https://fetch.spec.whatwg.org/#append-a-request-origin-header).
