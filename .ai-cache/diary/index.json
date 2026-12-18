@@ -12,6 +12,10 @@
     "2026-12-17_brain-verification-audit": {
       "page": 1,
       "digest": "f8781729eefeca7033c1107d34c328cf486818abee508541dbeea9be8c3bb684"
+    },
+    "2026-12-18_chatgpt-mcp-integration": {
+      "page": 1,
+      "digest": "f915952067643d0406f87e708fbaf19c9fd37d408fe3fab48b6da178d08ab6d8"
     }
   }
 }

@@ -1,6 +1,7 @@
 name = "anyonecanbeahero-brain-gateway"
 main = "src/worker.mjs"
 compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 
 [vars]
 GITHUB_OWNER = "kntdec02"
@@ -10,3 +11,5 @@ GITHUB_BRANCH = "main"
 # Set secrets via Wrangler CLI before deploying:
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put GATEWAY_API_KEY
+# MCP requires a private OAUTH_KV namespace and a separate MCP_OWNER_KEY.
+# See README.md for the local deployment configuration.

@@ -5,6 +5,15 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test/core.test.mjs"
+    "test": "node --test test/core.test.mjs test/mcp.test.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "1.5.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261216.0"
   }
 }
