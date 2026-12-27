@@ -1,7 +1,7 @@
 ---
 id: home-moc
 type: moc
-updated: 2026-12-18
+updated: 2026-12-27
 tags: [moc, obsidian, icm]
 ---
 
@@ -14,6 +14,7 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 
 - [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
 - [[knowledge/architecture/chatgpt-mcp-gateway|ChatGPT MCP and REST gateway]]
+- [[knowledge/architecture/mobile-fps-foundation-selection|Mobile FPS foundation selection]]
 
 ## Post-Mortems & Lessons Learned
 - [[knowledge/postmortems/_template|Post-Mortem Template]]
