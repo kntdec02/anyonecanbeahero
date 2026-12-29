@@ -28,6 +28,10 @@
     "2026-12-29_android-latency-method": {
       "page": 1,
       "digest": "43f9234613f38a6a8c55d86be02ae895f75072f0af0fb970009192d08df4d11f"
+    },
+    "2026-12-29_png-write-boundaries": {
+      "page": 1,
+      "digest": "071b948fc123febae69ed7ba84048826f8bb82f106393fc83536cfd6cfefec28"
     }
   }
 }

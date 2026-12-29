@@ -31,6 +31,12 @@ Vendor systems can diverge. Compare an ordinary local UI and the affected worklo
 
 Inspect user-visible behavior first. Next isolate the app, OS policy and service. Use a short system trace if symptoms persist and inspect CPU scheduling, Binder waits, graphics, memory pressure and I/O in the affected interval. Infer hardware faults only with supporting tests. Keep identifiers, media and raw traces private.
 
+## Distinguish interrupted output from memory pressure
+
+A task card in Recents records recent activity. Android can keep the process cached or reclaim it. zRAM stores compressed pages in RAM. Memory pressure stall information (PSI) measures time lost waiting on memory resources. Check same-window stalls and process exits before linking an incomplete file to memory pressure.
+
+A PNG can have readable dimensions before it has full pixel data. In a synthetic libpng 1.6.48 run with 8-bit RGB, sBIT and sRGB, the header occupied 61 bytes. Each full 8,192-byte image-data chunk added 12 bytes of framing. Repeated file lengths near these boundaries suggest an interrupted stream. Chunk sizes, color modes, display units and rounding vary. Verify exact lengths, decoding and a terminal IEND chunk on a readable private copy before drawing conclusions. Compare one setting at a time, such as file format with workload held constant, then workload at fixed format.
+
 ## Primary references
 
 - [Android architecture](https://source.android.com/docs/core/architecture) and [input](https://source.android.com/docs/core/interaction/input)
@@ -38,3 +44,5 @@ Inspect user-visible behavior first. Next isolate the app, OS policy and service
 - [Screenshot service selection](https://android.googlesource.com/platform/frameworks/base/%2B/HEAD/core/java/com/android/internal/util/ScreenshotHelper.java) and [display capture](https://android.googlesource.com/platform/frameworks/base/%2B/refs/heads/main/packages/SystemUI/src/com/android/systemui/screenshot/ImageCaptureImpl.kt)
 - [Image exporter](https://android.googlesource.com/platform/frameworks/base/%2B/refs/heads/main/packages/SystemUI/src/com/android/systemui/screenshot/ImageExporter.java), [MediaProvider naming](https://android.googlesource.com/platform/packages/providers/MediaProvider/%2B/refs/heads/main/src/com/android/providers/media/util/FileUtils.java) and [MediaStore columns](https://developer.android.com/reference/android/provider/MediaStore.MediaColumns)
 - [System tracing](https://developer.android.com/topic/performance/tracing/on-device), [memory pressure](https://source.android.com/docs/core/perf/lmkd) and [frame pacing](https://developer.android.com/games/sdk/frame-pacing)
+- [Android process lifecycle](https://developer.android.com/guide/components/activities/process-lifecycle) and [memory pressure](https://developer.android.com/topic/performance/memory/guide/kswapd-lmkd-interaction)
+- [PNG specification](https://www.w3.org/TR/png/) and [Android 15 libpng defaults](https://android.googlesource.com/platform/external/libpng.git/%2B/refs/heads/android15-release/pnglibconf.h)
