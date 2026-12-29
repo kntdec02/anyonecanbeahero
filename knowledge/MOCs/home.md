@@ -12,6 +12,7 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 ## Architecture & Mental Models
 
 - [[knowledge/architecture/agent-concept-map|Start here — how the second brain works]]
+- [[knowledge/architecture/agent-judgment|When to challenge a proposed change]]
 - [[knowledge/architecture/two-tier-memory-model|Two-Tier Memory Model (L1 Cache vs L2 Brain)]]
 
 - [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
