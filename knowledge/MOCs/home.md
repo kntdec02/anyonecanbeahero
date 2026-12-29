@@ -18,6 +18,7 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 - [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
 - [[knowledge/architecture/chatgpt-mcp-gateway|ChatGPT MCP and REST gateway]]
 - [[knowledge/architecture/mobile-fps-foundation-selection|Mobile FPS foundation selection]]
+- [[knowledge/architecture/android-performance-diagnosis|Diagnosing Android latency]]
 
 ## Post-Mortems & Lessons Learned
 - [[knowledge/postmortems/_template|Post-Mortem Template]]
