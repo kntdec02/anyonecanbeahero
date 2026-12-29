@@ -1,7 +1,7 @@
 ---
 id: home-moc
 type: moc
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [moc, obsidian, icm]
 ---
 
@@ -13,6 +13,7 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 
 - [[knowledge/architecture/agent-concept-map|Start here — how the second brain works]]
 - [[knowledge/architecture/agent-judgment|When to challenge a proposed change]]
+- [[knowledge/architecture/retrieval-evaluation|How to test whether a handoff helps]]
 - [[knowledge/architecture/two-tier-memory-model|Two-Tier Memory Model (L1 Cache vs L2 Brain)]]
 
 - [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
