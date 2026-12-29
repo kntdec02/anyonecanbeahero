@@ -20,6 +20,10 @@
     "2026-12-18_mcp-consent-origin-fix": {
       "page": 1,
       "digest": "e1aedb38789715541929c16d7a114de6078f8b74bf6ac099a2fcb02e5b5c449d"
+    },
+    "2026-12-29_agent-concept-map": {
+      "page": 1,
+      "digest": "52161fe2a1e0b519573830208a6d16ce90733538bb15948d7633b6a27791e303"
     }
   }
 }
