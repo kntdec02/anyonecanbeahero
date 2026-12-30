@@ -36,6 +36,10 @@
     "2026-12-30_event-memory-attribution": {
       "page": 1,
       "digest": "7c37d85cb74f5f83241223459bffe8fa3086096ebc129f0122dbe1bdf4618e26"
+    },
+    "2026-12-30_editable-geometry": {
+      "page": 1,
+      "digest": "b6dcac587d092d44bd35dc45d262f01cd814ab9c716b8d1076aff1bb4a7bea4b"
     }
   }
 }
