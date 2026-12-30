@@ -22,6 +22,12 @@ Choose a dimension with dependents. Check that the support retains its base posi
 
 A protocol test verifies tool invocation. An agent benchmark measures independent design decisions. Device testing measures responsiveness. Report these separately. See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/chatgpt-mcp-gateway]].
 
+## Round-trip checks for editable avatars
+
+Keep the character's persistent shape separate from transient expression tracks. Set a nonzero identity weight, export a disposable instance and load the file in a fresh process. Trigger a blink, measure the intended target and verify the identity channel during playback. An expression name alone does not establish a working animation. Compare the stored weight, the runtime value and an independent measurement of the deformed mesh. For a linear width morph with aligned extrema, a weight of 0.42 between 180 and 198 mm gives 187.56 mm.
+
+For procedural parts, test a fixed root and a moving tip. Count triangles after conversion. Check repeated guide curves and scalp clearance separately. Passing a geometry budget cannot establish visual quality or frame time. See [[knowledge/architecture/audit-evidence-levels]] and the [VRM expression specification](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/expressions.md).
+
 ## References
 
 - [Blender mesh data](https://developer.blender.org/docs/features/objects/mesh/mesh/) and [BMesh](https://docs.blender.org/api/current/bmesh.html)
