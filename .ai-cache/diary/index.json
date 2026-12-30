@@ -32,6 +32,10 @@
     "2026-12-29_png-write-boundaries": {
       "page": 1,
       "digest": "071b948fc123febae69ed7ba84048826f8bb82f106393fc83536cfd6cfefec28"
+    },
+    "2026-12-30_event-memory-attribution": {
+      "page": 1,
+      "digest": "7c37d85cb74f5f83241223459bffe8fa3086096ebc129f0122dbe1bdf4618e26"
     }
   }
 }
