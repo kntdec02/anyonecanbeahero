@@ -18,6 +18,7 @@ Central Obsidian Map of Content linking distilled concepts, architectural decisi
 - [[knowledge/architecture/two-tier-memory-model|Two-Tier Memory Model (L1 Cache vs L2 Brain)]]
 
 - [[knowledge/architecture/audit-evidence-levels|Gateway audit evidence levels]]
+- [[knowledge/architecture/runtime-evidence|Checking whether a feature can run locally]]
 - [[knowledge/architecture/chatgpt-mcp-gateway|ChatGPT MCP and REST gateway]]
 - [[knowledge/architecture/mobile-fps-foundation-selection|Mobile FPS foundation selection]]
 - [[knowledge/architecture/android-performance-diagnosis|Diagnosing Android latency]]
