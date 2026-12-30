@@ -1,7 +1,7 @@
 ---
 id: runtime-evidence
 type: lesson
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [verification, testing, dependencies]
 ---
 
@@ -24,5 +24,11 @@ A feature can work locally after a connected setup and still fail on a fresh off
 List the resources and services that each candidate needs. Two failures that share a prerequisite leave that prerequisite as a common explanation. Prefer a comparison that exercises the same loader with a known local resource and a different dependency set. Confirm that the comparison itself can reach the loader.
 
 Check how often known resources appear in an index before relying on a negative lookup. A partial index can establish presence while leaving absence unresolved. Verify important gaps against a direct listing or a matching package inventory.
+
+## Verify each link between catalogs
+
+A precompilation list tells you which methods a build can prepare. It cannot tell you which branch calls a method, or whether a user can reach it. Agreement between text and binary copies checks the reader and the packaged values. Both copies can share the same source.
+
+When counting usable configurations, report how many rows pass each lookup. Separate missing IDs, blank references, unresolved names and defined resources. Keep repeated group keys, count identical duplicates and flag conflicting destinations. Match by stable IDs where possible. A name that matches only after normalization is a candidate until another source confirms the relationship.
 
 See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/agent-judgment]].
