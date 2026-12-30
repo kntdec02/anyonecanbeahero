@@ -31,4 +31,10 @@ A precompilation list tells you which methods a build can prepare. It cannot tel
 
 When counting usable configurations, report how many rows pass each lookup. Separate missing IDs, blank references, unresolved names and defined resources. Keep repeated group keys, count identical duplicates and flag conflicting destinations. Match by stable IDs where possible. A name that matches only after normalization is a candidate until another source confirms the relationship.
 
+## Trace a visible symptom to its source
+
+A short message can be shared by several features. Look up the complete wording in the observed language and keep every matching key, including repeated translations under different IDs. Check which panel owns the adjacent controls and which step was last observed. For nested controls, assign a label to its nearest owner so it cannot count as evidence for an outer control too.
+
+A single matching key still leaves its callers unknown. When the wording or layout is missing, record the observed stopping point and leave the cause open. Keep untested later steps separate from failures.
+
 See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/agent-judgment]].
