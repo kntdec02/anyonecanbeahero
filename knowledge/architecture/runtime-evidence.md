@@ -37,6 +37,14 @@ A short message can be shared by several features. Look up the complete wording 
 
 A single matching key still leaves its callers unknown. When the wording or layout is missing, record the observed stopping point and leave the cause open. Keep untested later steps separate from failures.
 
+## Separate a direct call from a working feature
+
+In an event-driven app, map at least three kinds of connection separately. A caller can invoke a method, a component can hold a reference to another component, and a framework can schedule work after a state change. A manager may only enable a component. Its callbacks can then run without any direct call from the manager. A visible call can also sit behind a condition that no ordinary input satisfies.
+
+Follow deferred work into the generated continuation. Record who admitted the action, who can stop it, which identity survives the delay and who decides what happens next. A reused object can begin a new life. A new object can inherit a slot. Record the session, slot and lifetime separately before attributing a delayed result.
+
+When building a functional hierarchy, assign one primary location per type and preserve the other relationships as links. Count compiler helpers separately from user-facing systems. Check a new traversal against known call sites and per-method coverage, then label that comparison as static agreement. Use [[knowledge/architecture/audit-evidence-levels]] to distinguish that result from an observed run.
+
 ## Check how timers interact with frames
 
 A periodic callback may run a second test against the frame number. Count the callbacks that pass both checks. For example, if a callback runs every six frames and accepts only multiples of five, one in five calls can do work. If both intervals are five frames, the starting frame can make every call pass or every call fail.
