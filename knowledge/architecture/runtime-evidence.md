@@ -67,6 +67,12 @@ A table can fill up even when every request succeeds. When the same records trac
 
 Repeat with a burst that should fill every slot. Check just before and at the first expiry. Keep one real failure across a later success, and keep one completed action waiting for its release acknowledgment. Reclaiming a temporary record must preserve the retry budget and leave the action owner in control until release. Compare the same inputs before and after, then check actual execution separately from the decision.
 
+## Compare behavior across CPU architectures
+
+Record the same logical fields in a fixed byte order on both builds. Include each decision time, its operation identity and an explicit value for no action. Raw structs may contain padding and local addresses. Check the calling convention separately from the decision trace, then alter one expected decision and verify that the checker locates it.
+
+To isolate delayed callbacks, give the same actor the same task twice. Replay the first task’s results during each stage of the second task. Confirm that new results still work and that removing the operation identity check breaks the test. Emulator agreement covers supplied events only. A separate observation must establish how the real producer identifies their origin.
+
 ## Check which information influenced a decision
 
 Run paired scenarios with identical observations and random seeds. Change only a fact the decision maker cannot observe. Expect the same actions until a new observation distinguishes the scenarios. Then expose that difference in only one run and verify that the response is allowed to change. Include an alternative where an old observation expires without replacement. For actions that require physical readiness, compare the commanded state with independently observed feedback before authorizing the next step.
