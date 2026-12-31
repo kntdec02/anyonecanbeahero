@@ -37,4 +37,10 @@ A short message can be shared by several features. Look up the complete wording 
 
 A single matching key still leaves its callers unknown. When the wording or layout is missing, record the observed stopping point and leave the cause open. Keep untested later steps separate from failures.
 
+## Check how timers interact with frames
+
+A periodic callback may run a second test against the frame number. Count the callbacks that pass both checks. For example, if a callback runs every six frames and accepts only multiples of five, one in five calls can do work. If both intervals are five frames, the starting frame can make every call pass or every call fail.
+
+A cooldown that schedules its next deadline from the actual firing frame accumulates delays whenever the frame arrives late. Replay the same inputs with several steady frame rates and with uneven frame spacing. Measure the visible effect, the state change and the cleanup separately. Compare those predictions with a device trace before attributing a symptom to the timer.
+
 See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/agent-judgment]].
