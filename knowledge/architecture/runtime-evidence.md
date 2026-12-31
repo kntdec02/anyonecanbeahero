@@ -61,6 +61,8 @@ Test the same event on both sides of a transition. A value written during one ca
 
 A periodic review can hide a stall if each review restarts the timeout for the same unfinished task. Preserve the timestamp of the last measurable improvement across equivalent requests. Count cumulative progress so that a slow, steady advance is visible. Distinguish waiting for a response, deliberate pauses and a failed attempt. Test with a frozen output, slow progress and a rejected request. Vary the review interval across the timeout boundary. A retry request still needs a separate check for successful recovery.
 
+A separate lifetime limit can also cut short a healthy task. First wait for a known operation to succeed so that asynchronous startup cannot distort the clock. Then compare a short task, a steadily advancing task that crosses the old deadline, and a task that stalls just beyond it. Record both time since issue and time since the last measured gain. Test the hard limit with deliberately slow progress and interrupt a long task to make sure it still yields. On resumption, replay the old completion against the same destination and check that the new task continues.
+
 ## Run successful work past the capacity limit
 
 A table can fill up even when every request succeeds. When the same records track temporary cooldowns and persistent failure counts, send more distinct successful requests than the table can hold. Space them far enough apart for earlier cooldowns to expire. Follow with a new request of a different kind to detect interference between features.
