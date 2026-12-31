@@ -49,4 +49,12 @@ Compare what a producer can write with what a consumer requires. Two flags may b
 
 Test the same event on both sides of a transition. A value written during one callback may be replaced before the next consumer reads it. Record the value at the point of use and keep synthetic schedules separate from observed timing.
 
+## Measure progress independently of planning
+
+A periodic review can hide a stall if each review restarts the timeout for the same unfinished task. Preserve the timestamp of the last measurable improvement across equivalent requests. Count cumulative progress so that a slow, steady advance is visible. Distinguish waiting for a response, deliberate pauses and a failed attempt. Test with a frozen output, slow progress and a rejected request. Vary the review interval across the timeout boundary. A retry request still needs a separate check for successful recovery.
+
+## Check which information influenced a decision
+
+Run paired scenarios with identical observations and random seeds. Change only a fact the decision maker cannot observe. Expect the same actions until a new observation distinguishes the scenarios. Then expose that difference in only one run and verify that the response is allowed to change. Include an alternative where an old observation expires without replacement. For actions that require physical readiness, compare the commanded state with independently observed feedback before authorizing the next step.
+
 See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/agent-judgment]].
