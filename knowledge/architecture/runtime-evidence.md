@@ -61,6 +61,12 @@ Test the same event on both sides of a transition. A value written during one ca
 
 A periodic review can hide a stall if each review restarts the timeout for the same unfinished task. Preserve the timestamp of the last measurable improvement across equivalent requests. Count cumulative progress so that a slow, steady advance is visible. Distinguish waiting for a response, deliberate pauses and a failed attempt. Test with a frozen output, slow progress and a rejected request. Vary the review interval across the timeout boundary. A retry request still needs a separate check for successful recovery.
 
+## Run successful work past the capacity limit
+
+A table can fill up even when every request succeeds. When the same records track temporary cooldowns and persistent failure counts, send more distinct successful requests than the table can hold. Space them far enough apart for earlier cooldowns to expire. Follow with a new request of a different kind to detect interference between features.
+
+Repeat with a burst that should fill every slot. Check just before and at the first expiry. Keep one real failure across a later success, and keep one completed action waiting for its release acknowledgment. Reclaiming a temporary record must preserve the retry budget and leave the action owner in control until release. Compare the same inputs before and after, then check actual execution separately from the decision.
+
 ## Check which information influenced a decision
 
 Run paired scenarios with identical observations and random seeds. Change only a fact the decision maker cannot observe. Expect the same actions until a new observation distinguishes the scenarios. Then expose that difference in only one run and verify that the response is allowed to change. Include an alternative where an old observation expires without replacement. For actions that require physical readiness, compare the commanded state with independently observed feedback before authorizing the next step.
