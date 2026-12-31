@@ -1,7 +1,7 @@
 ---
 id: runtime-evidence
 type: lesson
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [verification, testing, dependencies]
 ---
 
@@ -36,6 +36,12 @@ When counting usable configurations, report how many rows pass each lookup. Sepa
 A short message can be shared by several features. Look up the complete wording in the observed language and keep every matching key, including repeated translations under different IDs. Check which panel owns the adjacent controls and which step was last observed. For nested controls, assign a label to its nearest owner so it cannot count as evidence for an outer control too.
 
 A single matching key still leaves its callers unknown. When the wording or layout is missing, record the observed stopping point and leave the cause open. Keep untested later steps separate from failures.
+
+## Check visible motion against the scene
+
+Use two independent fixed features at similar depth to estimate common camera translation. Compare raw image motion with the motion left after subtracting that shift. Test camera motion alone and a camera that follows a moving subject exactly. Include a return to the starting point and retain peak displacement. Stop interpretation when the references diverge, the view changes or the subject cannot be followed. Even agreement cannot identify a hidden command or prove why a subject paused.
+
+For sampled video, keep requested time and decoded presentation time separately. A completed seek can leave a previous frame visible. Check the presentation callback against the requested interval before measuring pixels and verify the whole path against a separate recording with known positions.
 
 ## Separate a direct call from a working feature
 
