@@ -43,4 +43,10 @@ A periodic callback may run a second test against the frame number. Count the ca
 
 A cooldown that schedules its next deadline from the actual firing frame accumulates delays whenever the frame arrives late. Replay the same inputs with several steady frame rates and with uneven frame spacing. Measure the visible effect, the state change and the cleanup separately. Compare those predictions with a device trace before attributing a symptom to the timer.
 
+## Check which state transitions are reachable
+
+Compare what a producer can write with what a consumer requires. Two flags may be mutually exclusive. If an exit requires both at once, enumerate the normal outputs, then supply the otherwise impossible pair as a control. Start the next test before entry and follow the state through a fresh miss, an empty input and a delayed callback. Record which values were retained, which actions were requested and which effects followed.
+
+Test the same event on both sides of a transition. A value written during one callback may be replaced before the next consumer reads it. Record the value at the point of use and keep synthetic schedules separate from observed timing.
+
 See [[knowledge/architecture/audit-evidence-levels]] and [[knowledge/architecture/agent-judgment]].
